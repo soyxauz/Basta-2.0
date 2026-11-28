@@ -621,6 +621,52 @@ button:disabled {
   -webkit-user-drag: none;
 }
 
+.stage-card-swipeable {
+  will-change: transform, opacity;
+}
+
+.stage-swipe-pill {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.stage-swipe-pill.next {
+  background: #2563eb;
+  color: #ffffff;
+  border: 1px solid rgba(147, 197, 253, 0.45);
+}
+
+.stage-swipe-pill.winner {
+  background: #facc15;
+  color: #111827;
+  border: 1px solid rgba(254, 249, 195, 0.7);
+}
+
+.stage-swipe-pill.prev {
+  background: #141826;
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.stage-swipe-pill.blocked {
+  background: #141826;
+  color: #a1acc4;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 .stage-card-wrapper::before {
   content: '';
   position: absolute;

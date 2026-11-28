@@ -19,12 +19,12 @@ import type {
   PlayMode,
   SectionOption,
 } from './types';
-import { BastaCard } from './components/BastaCard';
 import { CardGridSelector } from './components/CardGridSelector';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { CustomCardModal } from './components/CustomCardModal';
 import { FilterModal } from './components/FilterModal';
 import { HorizontalDragStrip } from './components/HorizontalDragStrip';
+import { SwipeableStageCard } from './components/SwipeableStageCard';
 
 const STORAGE_CUSTOM_CARDS = 'basta2_custom_cards_v1';
 const STORAGE_HISTORY = 'basta2_history_v1';
@@ -1004,15 +1004,16 @@ export function App() {
               {/* Giant Centerpiece Card */}
               <div className="stage-card-slot">
                 {currentCard ? (
-                  <div
+                  <SwipeableStageCard
                     key={animateCard ? `anim-${animKey}` : 'instant'}
-                    className={`stage-card-wrapper ${
-                      animateCard ? 'stage-card-animate' : ''
-                    }`}
-                    data-side={currentCard.side}
-                  >
-                    <BastaCard card={currentCard} variant="stage" />
-                  </div>
+                    card={currentCard}
+                    animateCard={animateCard}
+                    canGoBack={canGoBack}
+                    isWinnerMode={mode === 'winner'}
+                    canStepForwardInHistory={canStepForwardInHistory}
+                    onPrevious={handlePrevious}
+                    onNext={handleNext}
+                  />
                 ) : (
                   <div className="empty-state">
                     <p>No hay cartas disponibles en este filtro.</p>
