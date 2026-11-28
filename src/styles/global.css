@@ -344,12 +344,31 @@ button:disabled {
   align-items: center;
   gap: 7px;
   overflow-x: auto;
-  padding-bottom: 3px;
+  padding: 4px 4px 5px;
   scrollbar-width: none;
+  touch-action: pan-x;
 }
 
 .section-strip::-webkit-scrollbar {
   display: none;
+}
+
+.section-strip.is-scrollable {
+  cursor: grab;
+}
+
+.section-strip.is-dragging,
+.section-strip.is-dragging .filter-chip {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.section-strip.is-dragging .filter-chip:active {
+  transform: none;
+}
+
+.section-strip .filter-chip:focus-visible {
+  outline-offset: 2px;
 }
 
 .filter-chips-wrap {

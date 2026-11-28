@@ -24,6 +24,7 @@ import { CardGridSelector } from './components/CardGridSelector';
 import { HistoryDrawer } from './components/HistoryDrawer';
 import { CustomCardModal } from './components/CustomCardModal';
 import { FilterModal } from './components/FilterModal';
+import { HorizontalDragStrip } from './components/HorizontalDragStrip';
 
 const STORAGE_CUSTOM_CARDS = 'basta2_custom_cards_v1';
 const STORAGE_HISTORY = 'basta2_history_v1';
@@ -863,7 +864,7 @@ export function App() {
 
       {view === 'grid' && (
         <section className="filter-bar" aria-label="Filtros por sección y género">
-          <div className="section-strip" role="group" aria-label="Secciones (multiselección)">
+          <HorizontalDragStrip ariaLabel="Secciones (multiselección)">
             {sections.map((sec) => {
               const count = sectionCounts.get(sec.id) ?? 0;
               const isSelected =
@@ -883,9 +884,9 @@ export function App() {
                 </button>
               );
             })}
-          </div>
+          </HorizontalDragStrip>
 
-          <div className="section-strip" role="group" aria-label="Géneros (multiselección)">
+          <HorizontalDragStrip ariaLabel="Géneros (multiselección)">
             <button
               type="button"
               className="filter-chip compact"
@@ -905,7 +906,7 @@ export function App() {
                 <span>{g}</span>
               </button>
             ))}
-          </div>
+          </HorizontalDragStrip>
 
           <div className="subfilter-row">
             <div className="segmented side-segmented" role="group" aria-label="Color de carta">
