@@ -5,6 +5,7 @@ export type BaseSection =
   | 'creativas'
   | 'cultura-pop'
   | 'dificiles'
+  | 'medicina'
   | 'personalizadas';
 
 export type CardSection = BaseSection | (string & {});
@@ -26,6 +27,14 @@ export type CardGenre =
   | 'Geografía e Historia'
   | 'Ciencia y Saber'
   | 'Retos y Gramática'
+  | 'Anatomía'
+  | 'Histología y Embriología'
+  | 'Fisiología y Bioquímica'
+  | 'Semiología y Clínica'
+  | 'Patología'
+  | 'Farmacología'
+  | 'Microbiología e Inmunología'
+  | 'Cirugía y Urgencias'
   | 'Personalizada'
   | (string & {});
 

@@ -31,6 +31,14 @@ interface CustomCardModalProps {
 
 const PRESET_GENRES = [
   'Personalizada',
+  'Anatomía',
+  'Histología y Embriología',
+  'Fisiología y Bioquímica',
+  'Semiología y Clínica',
+  'Patología',
+  'Farmacología',
+  'Microbiología e Inmunología',
+  'Cirugía y Urgencias',
   'Humor y Caos',
   'TikTok y Vida Real',
   'Cine y Series',
@@ -291,8 +299,8 @@ export function CustomCardModal({
             {customCards.length === 0 ? (
               <div className="empty-state">
                 <p>
-                  Todavía no has creado cartas personalizadas. Puedes añadir todas las
-                  que quieras sin límite de 500.
+                  Todavía no has creado cartas personalizadas. Puedes añadir tantas
+                  cartas propias como quieras al mazo.
                 </p>
               </div>
             ) : (
@@ -386,8 +394,8 @@ export function CustomCardModal({
                       required
                     />
                     <p className="field-hint">
-                      Puedes pegar tantas preguntas como quieras; el mazo superará las
-                      500 cartas automáticamente.
+                      Puedes pegar tantas preguntas como quieras; se sumarán al mazo
+                      automáticamente con numeración continua.
                     </p>
                   </div>
                 )}
